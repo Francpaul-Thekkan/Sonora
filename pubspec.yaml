@@ -1,0 +1,31 @@
+name: sonora_music
+description: Sonora — Apple Music-inspired Liquid Glass iOS player with offline downloads, Audio/Video toggle, zero ads, and Apollo backup restore.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  youtube_explode_dart: ^2.3.10
+  just_audio: ^0.9.46
+  audio_service: ^0.18.17
+  audio_session: ^0.1.25
+  video_player: ^2.9.2
+  archive: ^4.0.4
+  file_picker: ^9.0.2
+  path_provider: ^2.1.5
+  shared_preferences: ^2.5.2
+  cached_network_image: ^3.4.1
+  share_plus: ^10.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

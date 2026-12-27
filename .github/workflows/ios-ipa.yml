@@ -1,0 +1,43 @@
+name: Build Unsigned iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.27.4'
+          channel: 'stable'
+
+      - name: Ensure iOS Xcode runner project exists
+        run: |
+          cp ios/Runner/Info.plist /tmp/Info.plist.bak
+          cp ios/Podfile /tmp/Podfile.bak
+          flutter create --platforms=ios --org com.sonora --project-name sonora_music .
+          cp /tmp/Info.plist.bak ios/Runner/Info.plist
+          cp /tmp/Podfile.bak ios/Podfile
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build unsigned iOS release
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry Sonora.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sonora-ipa
+          path: Sonora.ipa
